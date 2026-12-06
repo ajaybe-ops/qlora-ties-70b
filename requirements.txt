@@ -1,0 +1,18 @@
+# Target environment: Linux + CUDA 12.x, one 24 GB GPU.
+# bitsandbytes has no usable native-Windows CUDA build; use WSL2 or Linux.
+
+torch>=2.3
+transformers>=4.44
+peft>=0.12
+accelerate>=0.33
+bitsandbytes>=0.43
+datasets>=2.20
+safetensors>=0.4
+sentencepiece>=0.2
+protobuf>=4.25
+psutil>=5.9
+matplotlib>=3.8
+pytest>=8.0
+
+# Optional, for the canonical benchmark numbers:
+# lm-eval>=0.4.5

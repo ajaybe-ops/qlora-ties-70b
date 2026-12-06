@@ -1,0 +1,65 @@
+{
+  "model": "smoke-tiny-llama",
+  "dataset": "synthetic",
+  "examples": 96,
+  "max_seq_len": 128,
+  "quantization": {
+    "load_in_4bit": false,
+    "quant_type": null,
+    "double_quant": false,
+    "compute_dtype": "bfloat16",
+    "device_map": "single/cpu",
+    "gpu_max_mem": "20GiB",
+    "cpu_max_mem": null,
+    "offload_folder": null
+  },
+  "lora": {
+    "r": 4,
+    "alpha": 8,
+    "dropout": 0.05,
+    "target_modules": "all-linear",
+    "trainable_params": 8192,
+    "total_params": 94016,
+    "trainable_pct": 8.7134
+  },
+  "training": {
+    "epochs": 1,
+    "steps": 8,
+    "batch_size": 1,
+    "grad_accum": 1,
+    "effective_batch": 1,
+    "lr": 0.0002,
+    "optim": "adamw_torch",
+    "grad_checkpointing": true,
+    "bf16": false
+  },
+  "memory": {
+    "gpu_total_gb": 0.0,
+    "peak_cuda_alloc_gb": 0.0,
+    "peak_cuda_reserved_gb": 0.0,
+    "peak_rss_gb": 0.474,
+    "fits_24gb": null
+  },
+  "throughput": {
+    "elapsed_sec": 1.0,
+    "tokens_per_sec": 1095.4
+  },
+  "adapter": {
+    "dir": "runs\\smoke\\adapter",
+    "size_mb": 0.0
+  },
+  "loss": {
+    "first": 4.532249927520752,
+    "last": 4.545043468475342,
+    "final_train_loss": 4.504625737667084,
+    "points": 8
+  },
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.9.1+cpu",
+    "transformers": "5.15.1",
+    "peft": "0.22.0",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cuda": null
+  }
+}

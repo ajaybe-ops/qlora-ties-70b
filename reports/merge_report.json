@@ -1,0 +1,28 @@
+{
+  "base": "runs\\smoke\\base",
+  "output": "runs\\smoke\\merged",
+  "method": "ties",
+  "density": 1.0,
+  "drop_rate": 0.9,
+  "lam": 1.0,
+  "dtype": "torch.float32",
+  "chunk_elements": 32000000,
+  "adapters": [
+    {
+      "name": "a",
+      "path": "runs\\smoke\\adapter",
+      "rank": 4,
+      "scaling": 2.0,
+      "lora_tensors": 14,
+      "full_tensors": 0
+    }
+  ],
+  "adapted_tensors_merged": 14,
+  "total_tensors": 21,
+  "base_bytes": 345432,
+  "output_bytes": 345432,
+  "shards": [
+    "model-00000.safetensors"
+  ],
+  "elapsed_sec": 0.1
+}

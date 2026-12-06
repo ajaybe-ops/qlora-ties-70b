@@ -1,0 +1,72 @@
+{
+  "config": {
+    "run": [
+      "base=runs/smoke/base",
+      "loraA=runs/smoke/base::adapter=runs/smoke/adapter",
+      "loraB=runs/smoke/base::adapter=runs/smoke2/adapter",
+      "linear=runs/smoke/merged_linear",
+      "ties=runs/smoke/merged_ties"
+    ],
+    "dataset": "data/smoke_eval.jsonl",
+    "mc_data": "data/smoke_mc.jsonl",
+    "max_seq_len": 64,
+    "batch_size": 1,
+    "limit": null,
+    "dtype": "float32",
+    "device": null,
+    "trust_remote_code": false,
+    "output": "reports/smoke_multiadapter"
+  },
+  "results": [
+    {
+      "label": "base",
+      "path": "runs/smoke/base",
+      "adapter": null,
+      "perplexity": 96.138,
+      "ppl_tokens": 504,
+      "mc_accuracy": 0.5,
+      "mc_items": 48,
+      "elapsed_sec": 25.5
+    },
+    {
+      "label": "loraA",
+      "path": "runs/smoke/base",
+      "adapter": "runs/smoke/adapter",
+      "perplexity": 95.9567,
+      "ppl_tokens": 504,
+      "mc_accuracy": 0.5208,
+      "mc_items": 48,
+      "elapsed_sec": 2.9
+    },
+    {
+      "label": "loraB",
+      "path": "runs/smoke/base",
+      "adapter": "runs/smoke2/adapter",
+      "perplexity": 96.1802,
+      "ppl_tokens": 504,
+      "mc_accuracy": 0.5,
+      "mc_items": 48,
+      "elapsed_sec": 1.2
+    },
+    {
+      "label": "linear",
+      "path": "runs/smoke/merged_linear",
+      "adapter": null,
+      "perplexity": 96.0691,
+      "ppl_tokens": 504,
+      "mc_accuracy": 0.5,
+      "mc_items": 48,
+      "elapsed_sec": 0.6
+    },
+    {
+      "label": "ties",
+      "path": "runs/smoke/merged_ties",
+      "adapter": null,
+      "perplexity": 96.1017,
+      "ppl_tokens": 504,
+      "mc_accuracy": 0.5,
+      "mc_items": 48,
+      "elapsed_sec": 0.7
+    }
+  ]
+}

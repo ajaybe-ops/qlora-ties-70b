@@ -1,0 +1,16 @@
+{
+  "model": "runs/smoke/base",
+  "adapter": null,
+  "load_4bit": false,
+  "dtype": "float32",
+  "device": "cpu",
+  "prompt_tokens": 3,
+  "max_new_tokens": 8,
+  "runs": 2,
+  "median_sec": 0.0459,
+  "tokens_per_sec": 174.381,
+  "min_sec": 0.0455,
+  "max_sec": 0.0463,
+  "peak_cuda_alloc_gb": null,
+  "peak_cuda_reserved_gb": null
+}
