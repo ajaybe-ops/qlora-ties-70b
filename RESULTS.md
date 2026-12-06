@@ -3,6 +3,10 @@
 Everything in this file was actually run on the build machine. Nothing here is
 a 70B measurement; see the hardware section for why.
 
+`runs/` is gitignored (model weights and checkpoints). Report snapshots from
+these runs are committed under `reports/`; rerun the commands to regenerate the
+rest.
+
 ## Environment
 
 | item | value |

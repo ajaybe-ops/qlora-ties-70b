@@ -54,18 +54,20 @@ See `RESULTS.md` for the full execution log and `reports/` for raw output.
 ## 1. Layout
 
 ```
-qlora-ties/
+qlora-ties-70b/
   qlora_finetune.py     # Phase 1+2: 4-bit load, LoRA, SFT, VRAM/loss report
   ties_merge.py         # Phase 3: streaming TIES/DARE/linear merge to bf16
   merge_lib.py          # pure-torch trim / elect-sign / disjoint-merge / DARE
   eval_compare.py       # Phase 4: perplexity + multiple-choice accuracy
   benchmark_latency.py  # tokens/sec + peak memory (bf16 vs 4-bit)
   demo_ties.py          # CPU sign-conflict experiment (no GPU)
-  tests/                # 22 pytest tests
+  tests/                # 23 pytest tests
   make_smoke_data.py    # tiny eval data generator
   data/sample_sft.jsonl # 8-example SFT format reference
+  reports/              # generated result tables and plots (committed evidence)
+  .github/workflows/    # CI: unit tests + sign-conflict experiment
   requirements.txt
-  reports/              # generated result tables and plots
+  LICENSE               # MIT
 ```
 
 ## 2. Install
