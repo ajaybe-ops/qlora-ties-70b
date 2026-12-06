@@ -7,6 +7,18 @@
 Fine-tune a 70B model in 4-bit on a single 24 GB card, then merge the adapter
 into the base weights with TIES (Trim, Elect Sign, Disjoint Merge).
 
+**What you get**
+
+- `qlora_finetune.py` — NF4 double-quant 4-bit load, CPU/disk offload, LoRA on
+  every linear layer, paged 8-bit AdamW, gradient checkpointing, assistant-masked
+  SFT, loss curve and peak-VRAM report. `--smoke-test` runs on CPU.
+- `ties_merge.py` — streaming tensor-by-tensor merge that never materialises all
+  70B deltas; exact per-tensor trim, optional chunking for low-RAM hosts,
+  TIES / DARE / DARE-TIES / linear / sum, bf16 safetensors output.
+- `eval_compare.py` — perplexity + multiple-choice accuracy for base / LoRA / merged.
+- `benchmark_latency.py` — tokens/sec and peak memory, bf16 vs re-quantised 4-bit.
+- 23 unit tests, GitHub Actions CI, and CPU-executed evidence in `reports/`.
+
 ---
 
 ## 0. Read this first: what was and was not run here
@@ -155,6 +167,11 @@ python qlora_finetune.py \
 Outputs: `runs/medical/adapter/` (PEFT adapter), `loss_curve.png`,
 `loss_history.csv`, `qlora_report.json`, `qlora_report.md`.
 
+A CPU `--smoke-test` run (tiny 4-layer model, 8 steps) exercises the same code
+path and writes the same artifacts:
+
+![QLoRA smoke-test loss curve](reports/qlora_smoke_loss.png)
+
 ### The 24 GB workarounds
 
 | workaround | flag | effect |
@@ -290,6 +307,8 @@ noise. Held-out score: 0 = base, 1 = ideal specialist.
 
 Diagnostics: TIES leaves **0.0000%** sign conflict; a linear average cancels
 10.8% of coordinates to near-zero.
+
+![TIES vs linear vs task arithmetic on the sign-conflict proxy](reports/ties_demo.png)
 
 **Honest reading.** On a *linear* model, mean-squared error rewards shrinkage:
 the mean shrinks other tasks' interference, so it can beat TIES on raw MSE even
